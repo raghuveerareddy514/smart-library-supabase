@@ -1,0 +1,32 @@
+# --- Never ship secrets or local state into the image ---
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+data/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- Frontend build artifacts (built separately in its own image) ---
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# --- Generated runtime files ---
+app/static/qr/*.png
+app/static/books/*
+!app/static/books/.gitkeep
+
+# --- VCS / editor ---
+.git/
+.gitignore
+.idea/
+.vscode/
+*.log

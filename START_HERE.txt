@@ -1,0 +1,55 @@
+============================================================
+ Smart Library - START HERE
+============================================================
+
+You should see this file sitting next to these items:
+    app\   frontend\   requirements.txt   run.py   setup.bat
+
+If you DON'T see "requirements.txt" in the same folder as this
+file, then you are in the wrong folder - go one level deeper.
+
+------------------------------------------------------------
+ FASTEST WAY (Windows)
+------------------------------------------------------------
+1. Double-click:   setup.bat
+   That creates the Python environment, installs everything,
+   and starts the API at http://localhost:8000
+
+2. For the web UI, open a SECOND terminal in this same folder:
+       cd frontend
+       npm install
+       npm run dev
+   Then open http://localhost:5173
+
+------------------------------------------------------------
+ MANUAL WAY (any OS)
+------------------------------------------------------------
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1        (Windows PowerShell)
+   source venv/bin/activate           (Linux / macOS)
+   pip install -r requirements.txt
+   python run.py
+
+   # in a second terminal:
+   cd frontend
+   npm install
+   npm run dev
+
+------------------------------------------------------------
+ RUN WITH DOCKER INSTEAD (no Python/Node needed)
+------------------------------------------------------------
+   copy .env.example .env
+   docker compose up -d --build backend          # API on :8000
+   docker compose --profile full up -d           # + UI on :5173
+
+------------------------------------------------------------
+ NOTES
+------------------------------------------------------------
+* .env is OPTIONAL. The app runs with defaults (local SQLite).
+  Copy .env.example to .env only to change settings.
+* "python run.py" works from ANY folder - it finds the project
+  itself, so you will never see "No module named 'app'".
+* Default logins:
+      librarian@library.in / password123
+      rahul@student.in     / password123
+      priya@student.in     / password123
